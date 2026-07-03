@@ -4,10 +4,16 @@ import 'package:boost_solutions/presentation/auth/login.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class CustomBottomNavigationBar extends StatelessWidget {
-   CustomBottomNavigationBar({super.key});
+class CustomBottomNavigationBar extends StatefulWidget {
+   const CustomBottomNavigationBar({super.key});
 
+  @override
+  State<CustomBottomNavigationBar> createState() => _CustomBottomNavigationBarState();
+}
+
+class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
   AppController appController = Get.find();
+
   AuthController authController = Get.find();
 
   @override
@@ -22,7 +28,8 @@ class CustomBottomNavigationBar extends StatelessWidget {
             IconButton(
               icon: const Icon(Icons.home_outlined, size: 30),
               onPressed: () {
-
+                appController.dollarRequests.clear();
+                appController.fetchApiResponse();
               },
             ),
             IconButton(

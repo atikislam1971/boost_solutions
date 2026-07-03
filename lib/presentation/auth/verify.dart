@@ -106,6 +106,8 @@ class _VerifyScreenState extends State<VerifyScreen> {
               onCompleted: (pin) {
                 otpCode = pin;
               },
+
+              autofocus: true,
               pinputAutovalidateMode: PinputAutovalidateMode.onSubmit,
               showCursor: true,
 

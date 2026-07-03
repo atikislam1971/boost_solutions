@@ -1,25 +1,44 @@
+
+import 'package:boost_solutions/controller/auth_controller.dart';
+import 'package:boost_solutions/invoice_controll/invoicePage.dart';
 import 'package:boost_solutions/presentation/edit_transaction.dart';
 import 'package:flutter/material.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:path/path.dart' as p;
 
-class DollarRequestCard extends StatelessWidget {
+class DollarRequestCard extends StatefulWidget {
   final Map<String, dynamic> request;
 
   const DollarRequestCard({super.key, required this.request});
 
   @override
-  Widget build(BuildContext context) {
-    String status = request['status'].toString() ;
-    String dollar = request['dollar'] ?? '0';
-    String accountNumber = request['balance'] != null && request['balance']['name'] != null
-        ? request['balance']['name'].toString()
-        : 'N/A';
-    String amount = request['amount']?.toString() ?? '0';
-    String createdAt = request['created_at'] ?? 'N/A';
-    String updatedAt = request['updated_at'] ?? 'N/A';
+  State<DollarRequestCard> createState() => _DollarRequestCardState();
+}
 
+class _DollarRequestCardState extends State<DollarRequestCard> {
+
+
+  @override
+  Widget build(BuildContext context) {
+
+    String status = widget.request['status'].toString() ;
+    String dollar = widget.request['dollar']?.toString() ?? '0';
+    String rate=widget.request['rate']?.toString() ?? '0';
+
+    String accountNumber = widget.request['balance'] != null && widget.request['balance']['name'] != null
+        ? widget.request['balance']['name'].toString()
+        : 'N/A';
+
+    String accountName = widget.request['account'] != null &&
+        widget.request['account']['name'] != null
+        ? widget.request['account']['name'].toString()
+        : 'N/A';
+
+    String amount = widget.request['amount']?.toString() ?? '0';
+    String createdAt = widget.request['created_at']?.toString() ?? 'N/A';
+    String updatedAt = widget.request['updated_at']?.toString() ?? 'N/A';
 
     Color statusColor;
     Color textColor;
@@ -46,33 +65,46 @@ class DollarRequestCard extends StatelessWidget {
     }
 
     return Card(
-      elevation: 3,
+      elevation: 2,
       //margin: const EdgeInsets.symmetric(vertical: 8),
       child: Padding(
         padding: const EdgeInsets.all(6),
         child: Row(
           children: [
             SizedBox(
-              width: 115.w,
-              child: AutoSizeText(
-                accountNumber,
-                style:  TextStyle(
-                  fontWeight: FontWeight.normal,
-                  fontSize: 12.r,
-                ),
-                maxLines: 4,
-              ),
-            ),
-            SizedBox(
-              width: 135.w,
+              width: MediaQuery.of(context).size.width * 0.5,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   AutoSizeText(
                     createdAt,
-                    style: const TextStyle(fontSize: 12),
+                    style: const TextStyle(fontWeight: FontWeight.normal,fontSize: 12),
                   ),
+                  SizedBox(height: 5,),
+                  AutoSizeText(
+                    accountName,
+                    style:  TextStyle(
+                      fontWeight: FontWeight.normal,
+                      fontSize: 12,
+                    ),
+                    maxLines: 4,
+                  ),
+                  SizedBox(height: 10,),
+                  AutoSizeText(
+                    '\$$dollar x $rate = ৳$amount',
+                    style: const TextStyle(fontWeight: FontWeight.normal,fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(width: 4,),
+            SizedBox(
+              width: 150.w,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 3),
                     decoration: BoxDecoration(
@@ -82,82 +114,136 @@ class DollarRequestCard extends StatelessWidget {
                     child: status =="0" ?
                     Center(
                       child: AutoSizeText(
-                        "Pending $updatedAt",
+                        "Status: Pending ",
                         style: TextStyle(
                             color: textColor,
                             fontWeight: FontWeight.normal,
-                            fontSize: 12.r
+                            fontSize: 12
                         ),
                       ),
                     ):
                     status == "1" ?
                     AutoSizeText(
-                      "Processing $updatedAt",
+                      "Status: Processing",
                       style: TextStyle(
                           color: textColor,
                           fontWeight: FontWeight.normal,
-                          fontSize: 12.r
+                          fontSize: 12
                       ),
                     ):
                     status == "2" ?
                     AutoSizeText(
-                      "Completed $updatedAt",
+                      "Status: Completed ",
                       style: TextStyle(
                           color: textColor,
                           fontWeight: FontWeight.normal,
-                          fontSize: 12.r
+                          fontSize: 12
                       ),
                     ):
                     AutoSizeText(
-                      "Rejected $updatedAt",
+                      "Status: Rejected ",
                       style: TextStyle(
                           color: textColor,
                           fontWeight: FontWeight.normal,
-                          fontSize: 12.r
+                          fontSize: 12
                       ),
                     )
                     ,
                   ),
+                  AutoSizeText('$updatedAt', style: const TextStyle( fontWeight: FontWeight.normal, fontSize: 12),),
+
+                  AutoSizeText(
+                    'Payment By: $accountNumber ',
+                  ),
+                 // Row(
+                 //   children: [
+                 //     Expanded(child: ), /// when use same are invoice view and accountnumber then we can use this Row.
+                 //
+                 //   ],
+                 // ),
+                  buildActionButton(
+                      status: status,
+                      request: widget.request,
+                      context: context,
+                      accountName: accountName,
+                      dollar: dollar,
+                      accountNumber: accountNumber
+                  )
                 ],
               ),
             ),
-            SizedBox(
-              width: 65.w,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  AutoSizeText(
-                    '\$$dollar',
-                    style: const TextStyle(fontWeight: FontWeight.normal,fontSize: 12),
-                  ),
-
-                  AutoSizeText(
-                    '৳$amount',
-                    style: const TextStyle(fontWeight: FontWeight.normal,fontSize: 12),
-                  ),
-                ],
-              ),
-            ),
-
-            if(status == "1" || status == "0")
-            SizedBox(
-              width: 24.w,
-              child: GestureDetector(
-                onTap: (){
-                  Get.to(() => EditTransaction(request: request));
-                },
-                  child: Image.asset("assets/images/edit.png",width: 18,height: 18,)
-              ),
-            )
-            else
-              Container(
-                width: 24.w,
-              )
-
           ],
         ),
       ),
     );
+
   }
+
+  Widget buildActionButton({
+    required String status,
+    required Map<String, dynamic> request,
+    required BuildContext context,
+    required String accountName,
+    required String dollar,
+    required String accountNumber,
+  }) {
+    if (status == "1" || status == "0") {
+      return GestureDetector(
+        onTap: () {
+          Get.to(() => EditTransaction(request: request));
+        },
+        child: Image.asset(
+          "assets/images/edit.png",
+          width: 15,
+          height: 15,
+        ),
+      );
+    } else {
+      return GestureDetector(
+        onTap: () async {
+          final authController = Get.find<AuthController>();
+          final user = authController.currentUser.value;
+
+          String? imagePath = request['image']?.toString();
+          String? fullImageUrl;
+
+          if (imagePath != null &&
+              imagePath.isNotEmpty &&
+              imagePath != "null") {
+            String fileName = p.basename(imagePath);
+            fullImageUrl =
+            "https://boost.mohasagorit.solutions/public/storage/images/dollar-request/$fileName";
+          } else {
+            fullImageUrl = null;
+          }
+
+          Get.to(() => InvoicePage(
+            customerName: user?.name ?? "UnKnown",
+            customerMobile: user?.phone ?? "N/A",
+            status: status,
+            account: accountName,
+            dollar: dollar,
+            rate: int.tryParse(request['rate']?.toString() ?? '0') ?? 0,
+            amount: int.tryParse(request['amount']?.toString() ?? '0') ?? 0,
+            paymentMethod: accountNumber,
+            transactionDate:
+            DateTime.tryParse(request['created_at'] ?? '') ??
+                DateTime.now(),
+            paymentScreenShot: fullImageUrl,
+          ));
+        },
+        child: Center(
+          child: const Text(
+            'Invoice View',
+            style: TextStyle(
+              color: Colors.blue,
+              fontWeight: FontWeight.bold,
+              fontSize: 14,
+            ),
+          ),
+        ),
+      );
+    }
+  }
+
 }

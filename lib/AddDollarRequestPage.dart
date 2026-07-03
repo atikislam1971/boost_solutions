@@ -35,6 +35,8 @@ class _AddDollarRequestPageState extends State<AddDollarRequestPage> {
   bool isCheckbox2Checked = true;
   bool isCheckbox3Checked = true;
 
+  bool _isLoading=false;
+
   Future<void> _pickImageFromGallery() async {
     final XFile? pickedFile =
     await _picker.pickImage(source: ImageSource.gallery);
@@ -54,6 +56,8 @@ class _AddDollarRequestPageState extends State<AddDollarRequestPage> {
     setState(() {});
   }
 
+
+
   Future<void> updateDollarRequest() async {
     if (!_formKey.currentState!.validate() ||
         _selectedImage == null ||
@@ -70,6 +74,10 @@ class _AddDollarRequestPageState extends State<AddDollarRequestPage> {
     const String storeUrl =
         "https://boost.mohasagorit.solutions/api/dollar-request/store";
     String bearerToken = await storage.read('token');
+
+    setState(() {
+      _isLoading=true;
+    });
 
     try {
       final formData = dio.FormData.fromMap({
@@ -97,20 +105,7 @@ class _AddDollarRequestPageState extends State<AddDollarRequestPage> {
           const SnackBar(content: Text('Store successful!')),
         );
         _appController.fetchApiResponse();
-        Navigator.push(context, MaterialPageRoute(
-            builder: (context) => InvoicePage(
-                customerName: "",
-                customerMobile: "",
-                account: selectedAccount ?? "",
-                dollar: dollarAmount ?? '',
-                rate: rate ?? 0,
-                amount: amount?? 0,
-                paymentMethod: selectedPaymentMethod ?? '',
-                transactionDate: DateTime.now(),
-              paymentScreenshot: _selectedImage,
-            )
-        )
-        ); // Go back to the previous screen
+        Navigator.pop(context, true );// Go back to the previous screen
       } else {
         throw Exception('Failed to store data');
       }
@@ -119,6 +114,10 @@ class _AddDollarRequestPageState extends State<AddDollarRequestPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Error: $e')),
       );
+    }finally{
+      setState(() {
+        _isLoading=false;
+      });
     }
   }
 
@@ -296,12 +295,19 @@ class _AddDollarRequestPageState extends State<AddDollarRequestPage> {
               ),
               const SizedBox(height: 16),
               ElevatedButton(
-                onPressed: updateDollarRequest,
+                onPressed: _isLoading? null:updateDollarRequest,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.purple.shade800,
                   minimumSize: const Size(double.infinity, 50),
                 ),
-                child: const Text('Submit',style: TextStyle(color: Colors.white),),
+                child: _isLoading ? SizedBox(
+                  height: 20,
+                    width: 20,
+                    child: const CircularProgressIndicator(
+                      color: Colors.white,
+                      strokeWidth: 2,
+                    )) :
+                const Text('Submit',style: TextStyle(color: Colors.white),),
               ),
             ],
           ),

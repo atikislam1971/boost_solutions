@@ -16,6 +16,7 @@ FlutterLocalNotificationsPlugin();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
@@ -23,6 +24,7 @@ void main() async {
   _initializeLocalNotifications();
   await GetStorage.init();
   runApp(const MyApp());
+
 }
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -63,10 +65,12 @@ void _initializeLocalNotifications() {
   );
 
   flutterLocalNotificationsPlugin.initialize(initializationSettings);
+
 }
 
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
+
 
   @override
   State<MyApp> createState() => _MyAppState();
@@ -75,6 +79,7 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
 
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+
 
   Future<bool> checkLoggedInStatus() async {
     final GetStorage storage = GetStorage();
@@ -123,7 +128,6 @@ class _MyAppState extends State<MyApp> {
       notificationDetails,
     );
   }
-
 
   void _subscribeToTopic() {
     const topic = "news"; // Replace "news" with your topic name

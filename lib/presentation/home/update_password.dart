@@ -24,6 +24,8 @@ class _LogInState extends State<UpdatePassword> {
   final TextEditingController newPasswordController = TextEditingController();
   final TextEditingController verifyPasswordController = TextEditingController();
 
+  bool _isObscure = true;
+
   // Function to update the password
   Future<void> updatePassword(String oldPassword, String newPassword, String confirmPassword) async {
     const String baseUrl = "https://boost.mohasagorit.solutions/api/password/update"; // Replace with your actual base URL
@@ -103,9 +105,18 @@ class _LogInState extends State<UpdatePassword> {
           Container(
             margin: const EdgeInsets.symmetric(horizontal: 15),
             child: TextField(
-              controller: passwordController,
-              obscureText: true,
+              controller: passwordController, // Capture password
+              obscureText: _isObscure,
               decoration: InputDecoration(
+                suffixIcon: IconButton(
+                    onPressed: (){
+                      setState(() {
+                        _isObscure = !_isObscure;
+                      });
+                    },
+                    icon: Icon(_isObscure ? Icons.visibility_off : Icons.visibility,)
+                ),
+
                 hintText: 'Old Password',
                 filled: true,
                 fillColor: Colors.blue.shade50,
@@ -120,9 +131,18 @@ class _LogInState extends State<UpdatePassword> {
           Container(
             margin: const EdgeInsets.symmetric(horizontal: 15),
             child: TextField(
-              controller: newPasswordController,
-              obscureText: true,
+              controller: newPasswordController, // Capture password
+              obscureText: _isObscure,
               decoration: InputDecoration(
+                suffixIcon: IconButton(
+                    onPressed: (){
+                      setState(() {
+                        _isObscure = !_isObscure;
+                      });
+                    },
+                    icon: Icon(_isObscure ? Icons.visibility_off : Icons.visibility,)
+                ),
+
                 hintText: 'New Password',
                 filled: true,
                 fillColor: Colors.blue.shade50,
@@ -137,9 +157,18 @@ class _LogInState extends State<UpdatePassword> {
           Container(
             margin: const EdgeInsets.symmetric(horizontal: 15),
             child: TextField(
-              controller: verifyPasswordController,
-              obscureText: true,
+              controller: verifyPasswordController, // Capture password
+              obscureText: _isObscure,
               decoration: InputDecoration(
+                suffixIcon: IconButton(
+                    onPressed: (){
+                      setState(() {
+                        _isObscure = !_isObscure;
+                      });
+                    },
+                    icon: Icon(_isObscure ? Icons.visibility_off : Icons.visibility,)
+                ),
+
                 hintText: 'Confirm Password',
                 filled: true,
                 fillColor: Colors.blue.shade50,
@@ -150,6 +179,7 @@ class _LogInState extends State<UpdatePassword> {
               ),
             ),
           ),
+
           const SizedBox(height: 24),
           Container(
             margin: const EdgeInsets.symmetric(horizontal: 15),

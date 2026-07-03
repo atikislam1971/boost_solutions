@@ -19,9 +19,11 @@ class _LogInState extends State<LogIn> {
   final AuthController authController = Get.put(AuthController()); // Initialize AuthController
   final TextEditingController phoneController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
+  bool _isObscure = true;
 
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
       appBar: PreferredSize(
           preferredSize: Size.fromHeight(240.h),
@@ -71,8 +73,17 @@ class _LogInState extends State<LogIn> {
             margin: const EdgeInsets.symmetric(horizontal: 15),
             child: TextField(
               controller: passwordController, // Capture password
-              obscureText: true,
+              obscureText: _isObscure,
               decoration: InputDecoration(
+                suffixIcon: IconButton(
+                    onPressed: (){
+                      setState(() {
+                        _isObscure = !_isObscure;
+                      });
+                    },
+                    icon: Icon(_isObscure ? Icons.visibility_off : Icons.visibility,)
+                ),
+
                 hintText: 'Password',
                 filled: true,
                 fillColor: Colors.blue.shade50,

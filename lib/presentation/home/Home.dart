@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:in_app_update/in_app_update.dart';
 import '../../AddDollarRequestPage.dart';
 import 'widgets/CustomAppBar.dart';
 import 'widgets/DollarRequestCard.dart';
@@ -32,6 +33,8 @@ class _HomeScreenState extends State<HomeScreen> {
     authController.fetchUser();
     authController.fetchBalanceAndAccount();
 
+    _checkForUpdate();
+
     // Get device token
     _firebaseMessaging.getToken().then((token) async {
       if (kDebugMode) {
@@ -52,7 +55,17 @@ class _HomeScreenState extends State<HomeScreen> {
 
   final RefreshController refreshController = RefreshController();
 
-
+  Future<void> _checkForUpdate() async {
+    try{
+      AppUpdateInfo updateInfo=await InAppUpdate.checkForUpdate();
+      if(updateInfo.updateAvailability ==UpdateAvailability.updateAvailable){
+        // await InAppUpdate.performImmediateUpdate();
+        await InAppUpdate.startFlexibleUpdate();
+      }
+    }catch(e){
+      print("Update check failed: $e");
+    }
+  }
 
   void onRefresh() async {
     await controller.refreshData();
@@ -223,8 +236,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               GestureDetector(
-                onTap: () {
-                  Get.to(() => const AddDollarRequestPage());
+                onTap: () async{
+                  final result= await Get.to(() => const AddDollarRequestPage());
+                  if(result==true){
+                    onRefresh();
+                  }
                 },
                 child: _buildInfoCard(
                   icon: Icons.monetization_on,
@@ -343,10 +359,10 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             AvatarGlow(
               glowColor: iconColor.withOpacity(0.5),
-              endRadius: 25.0,
+              // endRadius: 25.0,
               duration: const Duration(milliseconds: 2000),
               repeat: true,
-              showTwoGlows: true,
+              // showTwoGlows: true,
               child: CircleAvatar(
                 radius: 25, // Avatar size
                 backgroundColor: iconColor.withOpacity(0.1),

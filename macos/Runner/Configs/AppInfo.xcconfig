@@ -8,7 +8,7 @@
 PRODUCT_NAME = boost_solutions
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.mohasagorit.boostSolutions
+PRODUCT_BUNDLE_IDENTIFIER = com.mohasagorit.boost_solutionsSolutions
 
 // The copyright displayed in application information
 PRODUCT_COPYRIGHT = Copyright © 2024 com.mohasagorit. All rights reserved.

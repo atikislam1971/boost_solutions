@@ -41,46 +41,49 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyBjb6VXsirMQxX3PnnlI8Z7FYY3M7Oq04Q',
-    appId: '1:93822452646:web:f3fd7acd47f70a42880567',
-    messagingSenderId: '93822452646',
-    projectId: 'boost-solutions',
-    authDomain: 'boost-solutions.firebaseapp.com',
-    storageBucket: 'boost-solutions.firebasestorage.app',
+    apiKey: 'AIzaSyCPGaKzhzGXCXeqvbC-jDT3Wv9d-5YiQfM',
+    appId: '1:889773119519:web:ee35ac23e95d20f840dd2a',
+    messagingSenderId: '889773119519',
+    projectId: 'push-notification-62d5c',
+    authDomain: 'push-notification-62d5c.firebaseapp.com',
+    storageBucket: 'push-notification-62d5c.firebasestorage.app',
+    measurementId: 'G-REX6H6MT0G',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyALZa2sU-jedS_vAeFXyl_6FLQx-_00SLs',
-    appId: '1:93822452646:android:c482301d433f7306880567',
-    messagingSenderId: '93822452646',
-    projectId: 'boost-solutions',
-    storageBucket: 'boost-solutions.firebasestorage.app',
+    apiKey: 'AIzaSyDUZbjdr84n-w_siUAUgFzLVXANEiuaeC8',
+    appId: '1:889773119519:android:31c31d8b28ad16e740dd2a',
+    messagingSenderId: '889773119519',
+    projectId: 'push-notification-62d5c',
+    storageBucket: 'push-notification-62d5c.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCQdYhjKdvavC7djYrR-hZkpln176KyVYE',
-    appId: '1:93822452646:ios:b95fb75940dcf7ea880567',
-    messagingSenderId: '93822452646',
-    projectId: 'boost-solutions',
-    storageBucket: 'boost-solutions.firebasestorage.app',
-    iosBundleId: 'com.mohasagorit.boostSolutions',
+    apiKey: 'AIzaSyBwOhUrDdEauwoe1RQZ_3R1NlENUSQXLYc',
+    appId: '1:889773119519:ios:941d97aa5494638640dd2a',
+    messagingSenderId: '889773119519',
+    projectId: 'push-notification-62d5c',
+    storageBucket: 'push-notification-62d5c.firebasestorage.app',
+    iosBundleId: 'com.mohasagorit.boost_solutionsSolutions',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyCQdYhjKdvavC7djYrR-hZkpln176KyVYE',
-    appId: '1:93822452646:ios:b95fb75940dcf7ea880567',
-    messagingSenderId: '93822452646',
-    projectId: 'boost-solutions',
-    storageBucket: 'boost-solutions.firebasestorage.app',
-    iosBundleId: 'com.mohasagorit.boostSolutions',
+    apiKey: 'AIzaSyBwOhUrDdEauwoe1RQZ_3R1NlENUSQXLYc',
+    appId: '1:889773119519:ios:941d97aa5494638640dd2a',
+    messagingSenderId: '889773119519',
+    projectId: 'push-notification-62d5c',
+    storageBucket: 'push-notification-62d5c.firebasestorage.app',
+    iosBundleId: 'com.mohasagorit.boost_solutionsSolutions',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyBjb6VXsirMQxX3PnnlI8Z7FYY3M7Oq04Q',
-    appId: '1:93822452646:web:f18f03863a743117880567',
-    messagingSenderId: '93822452646',
-    projectId: 'boost-solutions',
-    authDomain: 'boost-solutions.firebaseapp.com',
-    storageBucket: 'boost-solutions.firebasestorage.app',
+    apiKey: 'AIzaSyCPGaKzhzGXCXeqvbC-jDT3Wv9d-5YiQfM',
+    appId: '1:889773119519:web:7cbea536e0b3d1eb40dd2a',
+    messagingSenderId: '889773119519',
+    projectId: 'push-notification-62d5c',
+    authDomain: 'push-notification-62d5c.firebaseapp.com',
+    storageBucket: 'push-notification-62d5c.firebasestorage.app',
+    measurementId: 'G-W3BQVHP3HE',
   );
+
 }

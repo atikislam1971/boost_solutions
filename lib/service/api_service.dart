@@ -3,13 +3,11 @@ import 'dart:io';
 import 'package:boost_solutions/model/BalanceAndAccountModel.dart';
 import 'package:boost_solutions/model/UserModel.dart';
 import 'package:flutter/foundation.dart';
-import 'package:http_parser/http_parser.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:get_storage/get_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../model/Transaction.dart';
 
 class ApiService extends GetxController {
   static const String baseUrl = 'https://boost.mohasagorit.solutions/api';
@@ -118,7 +116,6 @@ class ApiService extends GetxController {
     return {'success': false, 'message': 'Error updating profile. $e'};
     }
   }
-
 
   /// 7. Fetch Balance and Add Accounts (GET)
   Future<BalanceAndAccountModel> fetchBalanceAndAccounts() async {
